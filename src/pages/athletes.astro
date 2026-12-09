@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="For Athletes" description="PACE helps athletes identify mental strengths and weaknesses to train smarter and compete better.">
+  <section class="bg-gradient-to-br from-blue-900 to-gray-900 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-blue-300 text-sm font-semibold tracking-widest uppercase mb-4 block">For Athletes</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">Know Your Mental Game</h1>
+      <p class="text-xl text-gray-300 mb-8">You train your body. You study tactics. But what about your mind? PACE gives you a clear, objective map of your 13 mental performance skills.</p>
+      <a href="/shop" class="inline-block px-8 py-4 bg-blue-500 hover:bg-blue-400 text-white font-bold rounded-xl text-lg transition-colors">Get PACE — €39</a>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-14">Why Athletes Use PACE</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {[
+          { icon: "🎯", title: "Stop Guessing", body: "No more vague advice like 'stay focused' or 'believe in yourself.' PACE shows exactly which mental skills are holding you back." },
+          { icon: "📈", title: "Track Progress", body: "Repeat the assessment over time. See how your mental skills develop across the season." },
+          { icon: "💡", title: "Train with Purpose", body: "With a clear profile, your mental training becomes targeted and efficient — not generic." },
+          { icon: "🏆", title: "Perform When It Counts", body: "The gap between training and competition performance is often mental. PACE helps you close it." },
+        ].map(item => (
+          <div class="flex gap-5 p-6 bg-gray-50 rounded-2xl">
+            <span class="text-3xl">{item.icon}</span>
+            <div>
+              <h3 class="font-bold text-lg mb-1">{item.title}</h3>
+              <p class="text-gray-500">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-blue-50">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-4">How It Works</h2>
+      <div class="space-y-6 mt-10 text-left">
+        {[
+          { step: "1", title: "Purchase PACE", body: "One-time €39. You receive a personal assessment link by email." },
+          { step: "2", title: "Complete the Assessment", body: "20 minutes online. 13 mental skills evaluated through validated psychometric questions." },
+          { step: "3", title: "Get Your Report", body: "A downloadable individual report with your Mental Wheel — a radar chart of all 13 skills rated 1–7." },
+          { step: "4", title: "Take Action", body: "Identify your strengths. Target your weaknesses. Train with precision." },
+        ].map(item => (
+          <div class="flex gap-4 items-start bg-white p-5 rounded-xl shadow-sm">
+            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">{item.step}</span>
+            <div>
+              <h3 class="font-bold mb-1">{item.title}</h3>
+              <p class="text-gray-500 text-sm">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <a href="/shop" class="inline-block mt-10 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-lg transition-colors">Start Now — €39</a>
+    </div>
+  </section>
+</Layout>

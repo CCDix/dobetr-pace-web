@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const cases = [
+  {
+    sport: "Baseball",
+    org: "Deutsche Baseball Liga",
+    duration: "Season 2026",
+    athletes: 192,
+    rounds: 3,
+    scope: "All Positions",
+    level: "1st Division Germany",
+    commissioner: "Board of Deutsche Baseball Liga",
+    website: "https://www.baseball.de",
+    icon: "⚾",
+    color: "blue",
+  },
+  {
+    sport: "Football (Soccer)",
+    org: "1. FC Nürnberg",
+    duration: "August–September 2026",
+    athletes: 28,
+    rounds: 3,
+    scope: "All Positions",
+    level: "1. Bundesliga Women",
+    commissioner: "Longevity Center Nuernberg",
+    website: "https://longevity-center-nuernberg.de/",
+    icon: "⚽",
+    color: "green",
+  },
+  {
+    sport: "American Football",
+    org: "United Football League",
+    duration: "October 3rd, 2025",
+    athletes: 67,
+    rounds: 1,
+    scope: "All Positions",
+    level: "Professional Europe",
+    commissioner: "Baumgartner Sports",
+    website: "https://www.baumgartnersports.ch/en",
+    icon: "🏈",
+    color: "orange",
+  },
+];
+---
+<Layout title="Cases" description="PACE Assessment deployed across professional sports: Deutsche Baseball Liga, 1. FC Nürnberg, United Football League.">
+  <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-gray-400 text-sm font-semibold tracking-widest uppercase mb-4 block">Professional Assessment Cases</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">PACE in Action</h1>
+      <p class="text-xl text-gray-300 mb-4">Systematic mental performance evaluation for elite athletes across major sporting organizations.</p>
+      <div class="flex flex-wrap justify-center gap-6 mt-8">
+        <div class="text-center"><div class="text-3xl font-bold text-white">287</div><div class="text-gray-400 text-sm">Total Athletes</div></div>
+        <div class="text-center"><div class="text-3xl font-bold text-white">3</div><div class="text-gray-400 text-sm">Sports</div></div>
+        <div class="text-center"><div class="text-3xl font-bold text-white">7</div><div class="text-gray-400 text-sm">Assessment Rounds</div></div>
+        <div class="text-center"><div class="text-3xl font-bold text-white">13</div><div class="text-gray-400 text-sm">Mental Skills</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto space-y-10">
+      {cases.map(c => (
+        <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div class="bg-gray-50 px-8 py-5 flex items-center gap-4">
+            <span class="text-4xl">{c.icon}</span>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">{c.sport}</span>
+              <h2 class="text-2xl font-bold">{c.org}</h2>
+            </div>
+          </div>
+          <div class="px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div><div class="text-xs text-gray-400 uppercase font-semibold mb-1">Duration</div><div class="font-medium">{c.duration}</div></div>
+            <div><div class="text-xs text-gray-400 uppercase font-semibold mb-1">Participants</div><div class="font-medium">{c.athletes} Athletes</div></div>
+            <div><div class="text-xs text-gray-400 uppercase font-semibold mb-1">Rounds</div><div class="font-medium">{c.rounds}</div></div>
+            <div><div class="text-xs text-gray-400 uppercase font-semibold mb-1">Level</div><div class="font-medium">{c.level}</div></div>
+          </div>
+          <div class="px-8 pb-6 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400 uppercase font-semibold">Commissioner: </span>
+              <span class="text-sm font-medium">{c.commissioner}</span>
+            </div>
+            <a href={c.website} target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:text-blue-800 font-medium">Visit Website →</a>
+          </div>
+          <div class="px-8 pb-6 flex gap-4">
+            <div class="bg-blue-50 text-blue-700 rounded-lg px-4 py-3 text-center flex-1">
+              <div class="text-2xl font-bold">{c.athletes}</div>
+              <div class="text-xs font-semibold">Athletes</div>
+            </div>
+            <div class="bg-blue-50 text-blue-700 rounded-lg px-4 py-3 text-center flex-1">
+              <div class="text-2xl font-bold">{c.rounds}</div>
+              <div class="text-xs font-semibold">Rounds</div>
+            </div>
+            <div class="bg-blue-50 text-blue-700 rounded-lg px-4 py-3 text-center flex-1">
+              <div class="text-2xl font-bold">13</div>
+              <div class="text-xs font-semibold">Mental Skills</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 px-4 bg-gray-50 text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Want to run PACE in your organization?</h2>
+      <p class="text-gray-600 mb-6">Whether it's a full squad, an academy, or a league-wide rollout — we've done it. Let's talk.</p>
+      <a href="/contact" class="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors">Get in Touch</a>
+    </div>
+  </section>
+</Layout>

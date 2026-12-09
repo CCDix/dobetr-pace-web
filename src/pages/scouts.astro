@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="For Scouts" description="Add mental performance data to your scouting reports with PACE.">
+  <section class="bg-gradient-to-br from-purple-900 to-gray-900 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-purple-300 text-sm font-semibold tracking-widest uppercase mb-4 block">For Scouts</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">The Data Point You've Been Missing</h1>
+      <p class="text-xl text-gray-300 mb-8">Speed, strength, technique — all measured. But mental resilience, composure under pressure, and focus? Until now, that was guesswork. PACE changes that.</p>
+      <a href="/shop" class="inline-block px-8 py-4 bg-purple-500 hover:bg-purple-400 text-white font-bold rounded-xl text-lg transition-colors">Get PACE — €39</a>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-14">Why Scouts Use PACE</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { icon: "📋", title: "Complete the Picture", body: "Physical scouting tells you what an athlete can do today. Mental profiling tells you what they can become." },
+          { icon: "⚡", title: "Identify High-Ceiling Talent", body: "An athlete with strong mental skills will outperform their physical ceiling. PACE helps you find them." },
+          { icon: "🔭", title: "Reduce Transfer Risk", body: "Mental mismatches cause failed transfers. Know what you're getting before you commit." },
+        ].map(item => (
+          <div class="text-center p-8 bg-gray-50 rounded-2xl">
+            <div class="text-4xl mb-4">{item.icon}</div>
+            <h3 class="font-bold text-lg mb-2">{item.title}</h3>
+            <p class="text-gray-500 text-sm">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-4 bg-purple-50">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-4">Used in Professional Scouting Contexts</h2>
+      <p class="text-gray-600 mb-6">PACE has been deployed across the United Football League European Showcase, Deutsche Baseball Liga, and 1. FC Nürnberg Women's Program.</p>
+      <a href="/cases" class="inline-block px-6 py-3 border border-purple-700 text-purple-700 font-semibold rounded-xl hover:bg-purple-100 transition-colors">View Cases →</a>
+    </div>
+  </section>
+</Layout>

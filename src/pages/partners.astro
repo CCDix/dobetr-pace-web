@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Partners" description="Become a certified PACE partner coach and offer mental performance assessment to your athletes.">
+  <section class="bg-gradient-to-br from-teal-900 to-gray-900 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-teal-300 text-sm font-semibold tracking-widest uppercase mb-4 block">Partner Program</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">Become a Certified PACE Coach</h1>
+      <p class="text-xl text-gray-300 mb-8">Our partner coaches are certified to administer PACE, interpret results, and guide athletes through their mental performance journey. Join the network.</p>
+      <a href="/contact" class="inline-block px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-xl text-lg transition-colors">Apply for Partnership</a>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-14">What Partners Get</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { icon: "🎓", title: "Certification", body: "Complete dobetr's certification program and become an officially recognized PACE coach." },
+          { icon: "💰", title: "Volume Pricing", body: "Certified partners receive preferential pricing on PACE assessments for their athletes." },
+          { icon: "🛠️", title: "Interpretation Support", body: "Direct access to the dobetr team for result interpretation and complex cases." },
+          { icon: "📣", title: "Visibility", body: "Get listed as a certified partner on the dobetr website and in our network." },
+          { icon: "📚", title: "Resources", body: "Access to exclusive coaching guides, templates, and mental performance frameworks." },
+          { icon: "🔗", title: "Referral Network", body: "Connect with other certified coaches and organizations using PACE." },
+        ].map(item => (
+          <div class="text-center p-6 bg-gray-50 rounded-2xl">
+            <div class="text-3xl mb-3">{item.icon}</div>
+            <h3 class="font-bold text-lg mb-2">{item.title}</h3>
+            <p class="text-gray-500 text-sm">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-teal-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-14">Who Can Become a Partner?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          "Professional or semi-professional coaches (any sport)",
+          "Sports psychologists and performance consultants",
+          "Athletic trainers and strength & conditioning coaches",
+          "Academy directors and program leads",
+          "Physical education professionals",
+          "Organizations working with elite or aspiring athletes",
+        ].map(item => (
+          <div class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm">
+            <span class="text-teal-600 font-bold text-xl">✓</span>
+            <span class="text-gray-700">{item}</span>
+          </div>
+        ))}
+      </div>
+      <div class="text-center mt-12">
+        <a href="/contact" class="inline-block px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl text-lg transition-colors">Apply Now</a>
+      </div>
+    </div>
+  </section>
+</Layout>

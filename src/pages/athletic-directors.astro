@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="For Athletic Directors" description="PACE helps Athletic Directors build a culture of mental performance across their entire program.">
+  <section class="bg-gradient-to-br from-orange-900 to-gray-900 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-orange-300 text-sm font-semibold tracking-widest uppercase mb-4 block">For Athletic Directors</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">Build a Culture of Mental Excellence</h1>
+      <p class="text-xl text-gray-300 mb-8">The best programs don't just develop athletes physically. They develop them mentally. PACE gives you the data infrastructure to make that happen at scale.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/shop" class="px-8 py-4 bg-orange-500 hover:bg-orange-400 text-white font-bold rounded-xl text-lg transition-colors">Get PACE — €39 per Athlete</a>
+        <a href="/contact" class="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold rounded-xl text-lg transition-colors">Talk to Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-14">Program-Level Impact</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {[
+          { icon: "🏛️", title: "Program-Wide Baseline", body: "Assess your full roster at the start of the year. Know where every athlete stands mentally before the season begins." },
+          { icon: "📊", title: "Measurable Mental Development", body: "Mental development is now trackable. Report progress to stakeholders with data, not anecdotes." },
+          { icon: "🤝", title: "Align Coaching Staff", body: "Give every coach the same mental performance vocabulary and framework. Align your entire staff around shared data." },
+          { icon: "💼", title: "Demonstrate ROI", body: "Show what your mental performance investment achieves. PACE gives you before/after comparisons to prove the impact." },
+        ].map(item => (
+          <div class="flex gap-5 p-6 bg-gray-50 rounded-2xl">
+            <span class="text-3xl">{item.icon}</span>
+            <div>
+              <h3 class="font-bold text-lg mb-1">{item.title}</h3>
+              <p class="text-gray-500">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-4 bg-orange-50">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-4">Volume Pricing Available</h2>
+      <p class="text-gray-600 mb-6">Running PACE across a full squad or multiple teams? Contact us to discuss volume pricing and program-level integration.</p>
+      <a href="/contact" class="inline-block px-6 py-3 bg-orange-600 text-white font-semibold rounded-xl hover:bg-orange-700 transition-colors">Get in Touch</a>
+    </div>
+  </section>
+</Layout>

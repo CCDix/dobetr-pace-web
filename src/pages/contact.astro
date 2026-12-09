@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact" description="Get in touch with dobetr about PACE assessments, partnerships, and programs.">
+  <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-24 px-4 text-center">
+    <div class="max-w-2xl mx-auto">
+      <span class="text-gray-400 text-sm font-semibold tracking-widest uppercase mb-4 block">Contact</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Get in Touch</h1>
+      <p class="text-xl text-gray-300">Questions about PACE? Interested in a partnership or volume pricing? We'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <form id="contact-form" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-sm font-semibold text-gray-700 mb-1">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Smith"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="jane@example.com"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="role" class="block text-sm font-semibold text-gray-700 mb-1">Your Role *</label>
+            <select id="role" name="role" required
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white">
+              <option value="">Select your role</option>
+              <option value="athlete">Athlete</option>
+              <option value="coach">Coach</option>
+              <option value="scout">Scout</option>
+              <option value="athletic_director">Athletic Director</option>
+              <option value="partner">Interested in Partnership</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="organisation" class="block text-sm font-semibold text-gray-700 mb-1">Organisation / Team</label>
+            <input type="text" id="organisation" name="organisation" placeholder="FC Example / Self-employed"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-semibold text-gray-700 mb-1">Message *</label>
+          <textarea id="message" name="message" required rows="5" placeholder="Tell us how we can help..."
+            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"></textarea>
+        </div>
+
+        <!-- GDPR consent -->
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="gdpr" name="gdpr" required class="mt-1 w-4 h-4 accent-blue-600" />
+          <label for="gdpr" class="text-sm text-gray-600">
+            I agree that dobetr may store and process my data to respond to my enquiry. <a href="#" class="text-blue-600 underline">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" id="submit-btn"
+          class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-lg transition-colors">
+          Send Message
+        </button>
+
+        <!-- Status messages -->
+        <div id="form-success" class="hidden text-center p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 font-medium">
+          ✓ Message sent! We'll get back to you shortly.
+        </div>
+        <div id="form-error" class="hidden text-center p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 font-medium">
+          Something went wrong. Please email us directly at <a href="mailto:hello@dobetr.de" class="underline">hello@dobetr.de</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Direct contact -->
+  <section class="py-12 px-4 bg-gray-50">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="text-xl font-bold mb-6">Or reach us directly</h2>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="mailto:hello@dobetr.de" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">
+          <span>✉️</span> hello@dobetr.de
+        </a>
+        <a href="tel:+491714863920" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">
+          <span>📞</span> +49 171 486 3920
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const successEl = document.getElementById('form-success');
+  const errorEl = document.getElementById('form-error');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    const data = {
+      name: (document.getElementById('name') as HTMLInputElement).value,
+      email: (document.getElementById('email') as HTMLInputElement).value,
+      role: (document.getElementById('role') as HTMLSelectElement).value,
+      organisation: (document.getElementById('organisation') as HTMLInputElement).value,
+      message: (document.getElementById('message') as HTMLTextAreaElement).value,
+    };
+
+    try {
+      // TODO: replace with Scaleway Function URL
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        form.reset();
+        successEl?.classList.remove('hidden');
+        errorEl?.classList.add('hidden');
+      } else {
+        throw new Error('Non-OK response');
+      }
+    } catch {
+      errorEl?.classList.remove('hidden');
+      successEl?.classList.add('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+    }
+  });
+</script>

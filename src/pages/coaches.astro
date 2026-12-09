@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="For Coaches" description="PACE helps coaches understand the mental performance profile of every athlete on their roster.">
+  <section class="bg-gradient-to-br from-green-900 to-gray-900 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-green-300 text-sm font-semibold tracking-widest uppercase mb-4 block">For Coaches</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">See What You Can't See on the Field</h1>
+      <p class="text-xl text-gray-300 mb-8">Physical skills are visible. Mental skills aren't. PACE gives you an objective, science-backed mental profile for each athlete — so you can coach the whole person.</p>
+      <a href="/shop" class="inline-block px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-bold rounded-xl text-lg transition-colors">Get PACE — €39 per Athlete</a>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-14">What PACE Does for Coaches</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {[
+          { icon: "🗺️", title: "Full Roster View", body: "Assess your entire squad. Identify which athletes struggle with stress reaction, fear of failure, or focus — before it shows up in a match." },
+          { icon: "🔄", title: "Track Development", body: "Run PACE at the start and end of a season. Measure real mental growth, not just impressions." },
+          { icon: "💬", title: "Better 1-on-1 Conversations", body: "Walk into every athlete meeting with data. Talk about specific mental skills, not vague feelings." },
+          { icon: "🧩", title: "Individualized Coaching", body: "Every athlete is different mentally. PACE lets you tailor your approach based on actual profiles." },
+        ].map(item => (
+          <div class="flex gap-5 p-6 bg-gray-50 rounded-2xl">
+            <span class="text-3xl">{item.icon}</span>
+            <div>
+              <h3 class="font-bold text-lg mb-1">{item.title}</h3>
+              <p class="text-gray-500">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-4 bg-green-50">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-4">Want to become a certified PACE Partner?</h2>
+      <p class="text-gray-600 mb-6">Certified coaches get access to team-level reporting, volume pricing, and direct support from dobetr.</p>
+      <a href="/partners" class="inline-block px-6 py-3 border border-green-700 text-green-700 font-semibold rounded-xl hover:bg-green-100 transition-colors">Learn About the Partner Program →</a>
+    </div>
+  </section>
+</Layout>
