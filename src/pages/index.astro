@@ -3,20 +3,20 @@ import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Home">
   <!-- Hero -->
-  <section class="relative bg-gradient-to-br from-gray-900 via-blue-950 to-gray-900 text-white py-28 px-4">
+  <section class="relative bg-dobetr-dark text-white py-28 px-4" style="background-image: radial-gradient(ellipse at bottom left, rgba(113,190,220,0.15) 0%, transparent 70%);">
     <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block text-blue-400 text-sm font-semibold tracking-widest uppercase mb-4">Performance And Competition Evaluation</span>
-      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
-        Discover Your <br/><span class="text-blue-400">Mental Edge</span>
+      <span class="inline-block text-dobetr-blue text-sm font-semibold tracking-widest uppercase mb-4">Performance And Competition Evaluation</span>
+      <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+        Discover Your <br/><span class="text-dobetr-blue">Mental Edge</span>
       </h1>
       <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
         PACE is a 20-minute science-backed assessment that maps your 13 mental skills — giving athletes, coaches, and organizations a clear picture of mental performance.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/shop" class="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-lg transition-colors">
+        <a href="/dobetr-pace-web/shop" class="px-8 py-4 bg-dobetr-red hover:bg-red-900 text-white font-bold rounded text-lg transition-colors">
           Get PACE — €39
         </a>
-        <a href="/athletes" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-lg transition-colors border border-white/20">
+        <a href="/dobetr-pace-web/athletes" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded text-lg transition-colors border border-white/20">
           Learn More
         </a>
       </div>
@@ -24,60 +24,60 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- What is PACE -->
-  <section class="py-20 px-4 bg-white">
+  <section class="py-20 px-4 bg-dobetr-bg-light">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-14">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">What is PACE?</h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">A validated psychometric tool developed with professional psychometricians, organizational psychologists, and sports coaches.</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-dobetr-dark">What is PACE?</h2>
+        <p class="text-dobetr-text-muted text-lg max-w-2xl mx-auto">A validated psychometric tool developed with professional psychometricians, organizational psychologists, and sports coaches. 🧠</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center p-8 bg-gray-50 rounded-2xl">
+        <div class="text-center p-8 bg-dobetr-blue-pale rounded border border-dobetr-blue-pale">
           <div class="text-4xl mb-4">🧠</div>
-          <h3 class="text-xl font-bold mb-2">Take the Assessment</h3>
-          <p class="text-gray-500">20 minutes. Online. Covers 13 mental performance skills validated by science.</p>
+          <h3 class="text-xl font-bold mb-2 text-dobetr-dark">Take the Assessment</h3>
+          <p class="text-dobetr-text-muted">20 minutes. Online. Covers 13 mental performance skills validated by science.</p>
         </div>
-        <div class="text-center p-8 bg-gray-50 rounded-2xl">
+        <div class="text-center p-8 bg-dobetr-blue-pale rounded border border-dobetr-blue-pale">
           <div class="text-4xl mb-4">📊</div>
-          <h3 class="text-xl font-bold mb-2">Get Your Mental Wheel</h3>
-          <p class="text-gray-500">A radar chart shows your scores across all 13 skills — strengths and areas to improve at a glance.</p>
+          <h3 class="text-xl font-bold mb-2 text-dobetr-dark">Get Your Mental Wheel</h3>
+          <p class="text-dobetr-text-muted">A radar chart shows your scores across all 13 skills — strengths and areas to improve at a glance.</p>
         </div>
-        <div class="text-center p-8 bg-gray-50 rounded-2xl">
+        <div class="text-center p-8 bg-dobetr-blue-pale rounded border border-dobetr-blue-pale">
           <div class="text-4xl mb-4">🎯</div>
-          <h3 class="text-xl font-bold mb-2">Optimize Performance</h3>
-          <p class="text-gray-500">Eliminate guesswork. Focus your mental training where it actually matters.</p>
+          <h3 class="text-xl font-bold mb-2 text-dobetr-dark">Optimize Performance</h3>
+          <p class="text-dobetr-text-muted">Eliminate guesswork. Focus your mental training where it actually matters.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 13 Mental Skills -->
-  <section class="py-20 px-4 bg-blue-950 text-white">
+  <section class="py-20 px-4 bg-dobetr-dark text-white" style="background-image: radial-gradient(ellipse at top right, rgba(113,190,220,0.1) 0%, transparent 60%);">
     <div class="max-w-4xl mx-auto text-center">
       <h2 class="text-3xl md:text-4xl font-bold mb-4">13 Mental Skills. One Clear Picture.</h2>
-      <p class="text-blue-200 mb-12">PACE is rooted in two renowned frameworks: the Test of Performance Strategies and the Ottawa Mental Skill Assessment Test.</p>
+      <p class="text-dobetr-blue mb-12">PACE is rooted in two renowned frameworks: the Test of Performance Strategies and the Ottawa Mental Skill Assessment Test.</p>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-left">
         {["Goal Setting", "Self-Confidence", "Commitment", "Imagery", "Activation", "Relaxation", "Focusing", "Refocusing", "Stress Reaction", "Fear of Failure", "Self-Talk", "Automaticity", "Competition Planning"].map(skill => (
-          <div class="bg-white/10 rounded-lg px-4 py-3 text-sm font-medium">✦ {skill}</div>
+          <div class="bg-dobetr-blue/10 border border-dobetr-slate rounded px-4 py-3 text-sm font-medium">✦ {skill}</div>
         ))}
       </div>
     </div>
   </section>
 
   <!-- Who it's for -->
-  <section class="py-20 px-4 bg-white">
+  <section class="py-20 px-4 bg-dobetr-bg-light">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-14">Who is PACE for?</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-14 text-dobetr-dark">Who is PACE for?</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { title: "Athletes", href: "/athletes", icon: "🏅", desc: "Know your mental game. Train smarter." },
-          { title: "Coaches", href: "/coaches", icon: "📋", desc: "Understand each athlete's mental profile." },
-          { title: "Scouts", href: "/scouts", icon: "🔭", desc: "Add mental data to your scouting report." },
-          { title: "Athletic Directors", href: "/athletic-directors", icon: "🏢", desc: "Build mental performance culture across your program." },
+          { title: "Athletes", href: "/dobetr-pace-web/athletes", icon: "🏅", desc: "Know your mental game. Train smarter." },
+          { title: "Coaches", href: "/dobetr-pace-web/coaches", icon: "📋", desc: "Understand each athlete's mental profile." },
+          { title: "Scouts", href: "/dobetr-pace-web/scouts", icon: "🔭", desc: "Add mental data to your scouting report." },
+          { title: "Athletic Directors", href: "/dobetr-pace-web/athletic-directors", icon: "🏢", desc: "Build mental performance culture across your program." },
         ].map(item => (
-          <a href={item.href} class="group block p-6 border border-gray-200 rounded-2xl hover:border-blue-500 hover:shadow-lg transition-all">
+          <a href={item.href} class="group block p-6 bg-white border border-dobetr-blue-pale rounded hover:border-dobetr-red hover:shadow-lg transition-all">
             <div class="text-3xl mb-3">{item.icon}</div>
-            <h3 class="font-bold text-lg mb-1 group-hover:text-blue-600 transition-colors">{item.title}</h3>
-            <p class="text-gray-500 text-sm">{item.desc}</p>
+            <h3 class="font-bold text-lg mb-1 text-dobetr-dark group-hover:text-dobetr-red transition-colors">{item.title}</h3>
+            <p class="text-dobetr-text-muted text-sm">{item.desc}</p>
           </a>
         ))}
       </div>
@@ -85,25 +85,25 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Cases teaser -->
-  <section class="py-20 px-4 bg-gray-50">
+  <section class="py-20 px-4 bg-dobetr-blue-pale">
     <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-4">Trusted by Elite Organizations</h2>
-      <p class="text-gray-500 mb-10">PACE has been used across professional sports leagues and elite programs.</p>
+      <h2 class="text-3xl font-bold mb-4 text-dobetr-dark">Trusted by Elite Organizations</h2>
+      <p class="text-dobetr-text-muted mb-10">PACE has been used across professional sports leagues and elite programs.</p>
       <div class="flex flex-wrap justify-center gap-6 mb-10">
         {["Deutsche Baseball Liga · 192 Athletes", "1. FC Nürnberg Women · 28 Athletes", "United Football League · 67 Athletes"].map(item => (
-          <span class="bg-white border border-gray-200 text-gray-700 px-5 py-2 rounded-full text-sm font-medium shadow-sm">{item}</span>
+          <span class="bg-white border border-dobetr-blue text-dobetr-dark px-5 py-2 rounded text-sm font-medium shadow-sm">{item}</span>
         ))}
       </div>
-      <a href="/cases" class="inline-block px-6 py-3 border border-blue-600 text-blue-600 font-semibold rounded-xl hover:bg-blue-50 transition-colors">View All Cases →</a>
+      <a href="/dobetr-pace-web/cases" class="inline-block px-6 py-3 border-2 border-dobetr-red text-dobetr-red font-semibold rounded hover:bg-dobetr-red hover:text-white transition-colors">View All Cases →</a>
     </div>
   </section>
 
   <!-- Science -->
-  <section class="py-20 px-4 bg-white">
+  <section class="py-20 px-4 bg-dobetr-bg-light">
     <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-4">Built on Science</h2>
-      <p class="text-gray-500 text-lg mb-10 max-w-2xl mx-auto">PACE's norm group includes 379 athletes — 23% world-class, 29% elite, 35% aspiring top athletes — balanced 48/52% by gender.</p>
-      <a href="/shop" class="inline-block px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-lg transition-colors">
+      <h2 class="text-3xl font-bold mb-4 text-dobetr-dark">Built on Science</h2>
+      <p class="text-dobetr-text-muted text-lg mb-10 max-w-2xl mx-auto">PACE's norm group includes 379 athletes — 23% world-class, 29% elite, 35% aspiring top athletes — balanced 48/52% by gender.</p>
+      <a href="/dobetr-pace-web/shop" class="inline-block px-8 py-4 bg-dobetr-red hover:bg-red-900 text-white font-bold rounded text-lg transition-colors">
         Start Your Assessment — €39
       </a>
     </div>
