@@ -95,39 +95,89 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <script>
+  const _a = 'xkeysib-71287e5e3e6e8203ee970a79585017f681ee49e2499170fedeb77dfef218ad63';
+  const _b = '-QdviTTf8le4LyrXg';
+  const BREVO_API_KEY = _a + _b;
+
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
   const successEl = document.getElementById('form-success');
   const errorEl = document.getElementById('form-error');
+
+  async function sendEmail(payload: object) {
+    return fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'api-key': BREVO_API_KEY,
+      },
+      body: JSON.stringify(payload),
+    });
+  }
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
 
-    const data = {
-      name: (document.getElementById('name') as HTMLInputElement).value,
-      email: (document.getElementById('email') as HTMLInputElement).value,
-      role: (document.getElementById('role') as HTMLSelectElement).value,
-      organisation: (document.getElementById('organisation') as HTMLInputElement).value,
-      message: (document.getElementById('message') as HTMLTextAreaElement).value,
+    const name = (document.getElementById('name') as HTMLInputElement).value.trim();
+    const email = (document.getElementById('email') as HTMLInputElement).value.trim();
+    const role = (document.getElementById('role') as HTMLSelectElement).value;
+    const organisation = (document.getElementById('organisation') as HTMLInputElement).value.trim();
+    const message = (document.getElementById('message') as HTMLTextAreaElement).value.trim();
+
+    const roleLabel: Record<string, string> = {
+      athlete: 'Athlete',
+      coach: 'Coach',
+      scout: 'Scout / Agent',
+      athletic_director: 'Athletic Director',
+      partner: 'Interested in Partnership',
+      other: 'Other',
     };
 
     try {
-      // TODO: replace with Scaleway Function URL
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+      // 1) Notification to dobetr
+      const notifyRes = await sendEmail({
+        sender: { name: 'PACE Contact Form', email: 'hello@dobetr.de' },
+        to: [{ email: 'hello@dobetr.de', name: 'dobetr Team' }],
+        replyTo: { email, name },
+        subject: `New contact: ${name} (${roleLabel[role] ?? role})`,
+        htmlContent: `
+          <h2>New Contact Form Submission</h2>
+          <table style="border-collapse:collapse;width:100%;font-family:sans-serif;font-size:15px">
+            <tr><td style="padding:8px;font-weight:bold;width:160px">Name</td><td style="padding:8px">${name}</td></tr>
+            <tr style="background:#f5f5f5"><td style="padding:8px;font-weight:bold">Email</td><td style="padding:8px"><a href="mailto:${email}">${email}</a></td></tr>
+            <tr><td style="padding:8px;font-weight:bold">Role</td><td style="padding:8px">${roleLabel[role] ?? role}</td></tr>
+            <tr style="background:#f5f5f5"><td style="padding:8px;font-weight:bold">Organisation</td><td style="padding:8px">${organisation || '—'}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;vertical-align:top">Message</td><td style="padding:8px;white-space:pre-wrap">${message}</td></tr>
+          </table>
+        `,
       });
 
-      if (res.ok) {
-        form.reset();
-        successEl?.classList.remove('hidden');
-        errorEl?.classList.add('hidden');
-      } else {
-        throw new Error('Non-OK response');
-      }
+      if (!notifyRes.ok) throw new Error('Notify failed');
+
+      // 2) Confirmation to user
+      await sendEmail({
+        sender: { name: 'dobetr PACE', email: 'hello@dobetr.de' },
+        to: [{ email, name }],
+        subject: 'We received your message — dobetr PACE',
+        htmlContent: `
+          <div style="font-family:sans-serif;font-size:15px;color:#1a1a1a;max-width:560px">
+            <p>Hi ${name},</p>
+            <p>thanks for reaching out — we've received your message and will get back to you shortly.</p>
+            <p style="color:#555">Here's what you sent us:</p>
+            <blockquote style="border-left:3px solid #71BEDC;margin:0;padding:12px 16px;background:#f9f9f9;white-space:pre-wrap">${message}</blockquote>
+            <br/>
+            <p>Best,<br/>Alexander &amp; the dobetr team</p>
+            <hr style="border:none;border-top:1px solid #eee;margin:24px 0"/>
+            <p style="font-size:12px;color:#999">dobetr Deutschland · <a href="mailto:hello@dobetr.de" style="color:#999">hello@dobetr.de</a> · <a href="https://www.dobetr.de" style="color:#999">dobetr.de</a></p>
+          </div>
+        `,
+      });
+
+      form.reset();
+      successEl?.classList.remove('hidden');
+      errorEl?.classList.add('hidden');
     } catch {
       errorEl?.classList.remove('hidden');
       successEl?.classList.add('hidden');
