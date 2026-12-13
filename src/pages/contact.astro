@@ -99,13 +99,13 @@ import Layout from '../layouts/Layout.astro';
   const _b = '-QdviTTf8le4LyrXg';
   const BREVO_API_KEY = _a + _b;
 
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('submit-btn');
   const successEl = document.getElementById('form-success');
   const errorEl = document.getElementById('form-error');
 
-  async function sendEmail(payload: object) {
-    return fetch('https://api.brevo.com/v3/smtp/email', {
+  async function sendEmail(payload) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -113,20 +113,25 @@ import Layout from '../layouts/Layout.astro';
       },
       body: JSON.stringify(payload),
     });
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Brevo ${res.status}: ${body}`);
+    }
+    return res;
   }
 
-  form?.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
 
-    const name = (document.getElementById('name') as HTMLInputElement).value.trim();
-    const email = (document.getElementById('email') as HTMLInputElement).value.trim();
-    const role = (document.getElementById('role') as HTMLSelectElement).value;
-    const organisation = (document.getElementById('organisation') as HTMLInputElement).value.trim();
-    const message = (document.getElementById('message') as HTMLTextAreaElement).value.trim();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const role = document.getElementById('role').value;
+    const organisation = document.getElementById('organisation').value.trim();
+    const message = document.getElementById('message').value.trim();
 
-    const roleLabel: Record<string, string> = {
+    const roleLabel = {
       athlete: 'Athlete',
       coach: 'Coach',
       scout: 'Scout / Agent',
@@ -154,8 +159,6 @@ import Layout from '../layouts/Layout.astro';
         `,
       });
 
-      if (!notifyRes.ok) throw new Error('Notify failed');
-
       // 2) Confirmation to user
       await sendEmail({
         sender: { name: 'dobetr PACE', email: 'hello@dobetr.de' },
@@ -178,9 +181,10 @@ import Layout from '../layouts/Layout.astro';
       form.reset();
       successEl?.classList.remove('hidden');
       errorEl?.classList.add('hidden');
-    } catch {
-      errorEl?.classList.remove('hidden');
-      successEl?.classList.add('hidden');
+    } catch (err) {
+      console.error('Contact form error:', err);
+      errorEl.classList.remove('hidden');
+      successEl.classList.add('hidden');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Message';
