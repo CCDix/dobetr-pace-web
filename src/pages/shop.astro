@@ -42,18 +42,7 @@ import Layout from '../layouts/Layout.astro';
             ))}
           </ul>
 
-          <!-- Quantity -->
-          <div class="mb-6">
-            <label for="quantity" class="block text-sm font-bold text-dobetr-dark mb-2">Number of Assessments</label>
-            <div class="flex items-center gap-3">
-              <button id="qty-minus" class="w-10 h-10 rounded border-2 border-dobetr-red text-dobetr-red hover:bg-dobetr-red hover:text-white font-black text-xl transition-colors">−</button>
-              <input id="quantity" type="number" min="1" max="100" value="1"
-                class="w-20 text-center border-2 border-gray-200 rounded py-2 font-black text-lg text-dobetr-dark focus:outline-none focus:border-dobetr-red"
-                readonly />
-              <button id="qty-plus" class="w-10 h-10 rounded border-2 border-dobetr-red text-dobetr-red hover:bg-dobetr-red hover:text-white font-black text-xl transition-colors">+</button>
-              <span class="text-dobetr-text-muted text-sm ml-2">× €39 = <span id="total" class="font-black text-dobetr-dark">€39</span></span>
-            </div>
-          </div>
+
 
           <!-- CTA -->
           <button id="checkout-btn" class="w-full py-4 bg-dobetr-red hover:bg-red-900 text-white font-black rounded text-lg transition-colors">
@@ -130,30 +119,10 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <script>
-  const qtyInput = document.getElementById('quantity') as HTMLInputElement;
-  const totalEl = document.getElementById('total');
-  const minusBtn = document.getElementById('qty-minus');
-  const plusBtn = document.getElementById('qty-plus');
   const checkoutBtn = document.getElementById('checkout-btn');
 
-  function updateTotal() {
-    const qty = parseInt(qtyInput.value) || 1;
-    if (totalEl) totalEl.textContent = `€${qty * 39}`;
-  }
-
-  minusBtn?.addEventListener('click', () => {
-    const v = parseInt(qtyInput.value) || 1;
-    if (v > 1) { qtyInput.value = String(v - 1); updateTotal(); }
-  });
-
-  plusBtn?.addEventListener('click', () => {
-    const v = parseInt(qtyInput.value) || 1;
-    if (v < 100) { qtyInput.value = String(v + 1); updateTotal(); }
-  });
-
   checkoutBtn?.addEventListener('click', () => {
-    const qty = parseInt(qtyInput.value) || 1;
     // TODO: redirect to Mollie checkout
-    alert(`Checkout coming soon! Quantity: ${qty} × €39 = €${qty * 39}`);
+    alert('Checkout coming soon!');
   });
 </script>
