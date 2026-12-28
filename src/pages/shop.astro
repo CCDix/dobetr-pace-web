@@ -2,24 +2,30 @@
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Get PACE" description="Purchase the PACE mental performance assessment for athletes. €39 per assessment.">
-  <section class="bg-gradient-to-br from-blue-900 to-gray-900 text-white py-24 px-4 text-center">
+
+  <!-- Hero -->
+  <section class="relative bg-dobetr-dark text-white py-24 px-4 text-center" style="background-image: radial-gradient(ellipse at bottom left, rgba(113,190,220,0.15) 0%, transparent 70%);">
     <div class="max-w-2xl mx-auto">
-      <span class="text-blue-300 text-sm font-semibold tracking-widest uppercase mb-4 block">Get PACE</span>
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Start Your Assessment</h1>
+      <span class="inline-block text-dobetr-blue text-sm font-semibold tracking-widest uppercase mb-4">Get PACE</span>
+      <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6">Start Your <br/><span class="text-dobetr-red">Assessment</span></h1>
       <p class="text-xl text-gray-300">One payment. Instant access. Your mental performance report delivered by email.</p>
     </div>
   </section>
 
-  <section class="py-20 px-4 bg-white">
+  <!-- Product Card -->
+  <section class="py-20 px-4 bg-dobetr-bg-light">
     <div class="max-w-lg mx-auto">
-      <!-- Product card -->
-      <div class="border-2 border-blue-500 rounded-2xl overflow-hidden shadow-xl">
-        <div class="bg-blue-600 px-8 py-5 text-white text-center">
-          <span class="text-sm font-semibold uppercase tracking-widest">PACE Assessment</span>
-          <div class="text-5xl font-extrabold mt-2">€39</div>
-          <div class="text-blue-200 text-sm mt-1">per assessment · one-time</div>
+
+      <div class="border-2 border-dobetr-red rounded overflow-hidden shadow-xl">
+        <!-- Card Header -->
+        <div class="bg-dobetr-red px-8 py-6 text-white text-center">
+          <span class="text-sm font-bold uppercase tracking-widest opacity-80">PACE Assessment</span>
+          <div class="text-6xl font-black mt-2">€39</div>
+          <div class="text-red-200 text-sm mt-1">per assessment · one-time payment</div>
         </div>
-        <div class="px-8 py-6">
+
+        <!-- Card Body -->
+        <div class="bg-white px-8 py-8">
           <ul class="space-y-3 mb-8">
             {[
               "20-minute online assessment",
@@ -30,39 +36,97 @@ import Layout from '../layouts/Layout.astro';
               "Science-backed & validated by experts",
             ].map(item => (
               <li class="flex items-center gap-3">
-                <span class="text-green-500 font-bold">✓</span>
-                <span class="text-gray-700">{item}</span>
+                <span class="text-dobetr-red font-black text-lg leading-none">✦</span>
+                <span class="text-dobetr-dark text-sm font-medium">{item}</span>
               </li>
             ))}
           </ul>
 
-          <!-- Quantity selector -->
+          <!-- Quantity -->
           <div class="mb-6">
-            <label for="quantity" class="block text-sm font-semibold text-gray-700 mb-2">Number of Assessments</label>
+            <label for="quantity" class="block text-sm font-bold text-dobetr-dark mb-2">Number of Assessments</label>
             <div class="flex items-center gap-3">
-              <button id="qty-minus" class="w-10 h-10 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 font-bold text-xl transition-colors">−</button>
-              <input id="quantity" type="number" min="1" max="100" value="1" class="w-20 text-center border border-gray-300 rounded-lg py-2 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-blue-500" readonly />
-              <button id="qty-plus" class="w-10 h-10 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 font-bold text-xl transition-colors">+</button>
-              <span class="text-gray-500 text-sm ml-2">× €39 = <span id="total" class="font-bold text-gray-900">€39</span></span>
+              <button id="qty-minus" class="w-10 h-10 rounded border-2 border-dobetr-red text-dobetr-red hover:bg-dobetr-red hover:text-white font-black text-xl transition-colors">−</button>
+              <input id="quantity" type="number" min="1" max="100" value="1"
+                class="w-20 text-center border-2 border-gray-200 rounded py-2 font-black text-lg text-dobetr-dark focus:outline-none focus:border-dobetr-red"
+                readonly />
+              <button id="qty-plus" class="w-10 h-10 rounded border-2 border-dobetr-red text-dobetr-red hover:bg-dobetr-red hover:text-white font-black text-xl transition-colors">+</button>
+              <span class="text-dobetr-text-muted text-sm ml-2">× €39 = <span id="total" class="font-black text-dobetr-dark">€39</span></span>
             </div>
           </div>
 
           <!-- CTA -->
-          <button id="checkout-btn" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-lg transition-colors">
+          <button id="checkout-btn" class="w-full py-4 bg-dobetr-red hover:bg-red-900 text-white font-black rounded text-lg transition-colors">
             Proceed to Checkout
           </button>
-          <p class="text-center text-xs text-gray-400 mt-3">Secure payment · Digital product · No refunds after assessment access</p>
+          <p class="text-center text-xs text-dobetr-text-muted mt-3">Secure payment · Digital product · No refunds after assessment access</p>
         </div>
       </div>
 
-      <!-- Trust signals -->
-      <div class="mt-8 grid grid-cols-3 gap-4 text-center text-sm text-gray-500">
-        <div class="p-4 bg-gray-50 rounded-xl">🔒<br/>Secure Payment<br/><span class="text-xs">via Mollie</span></div>
-        <div class="p-4 bg-gray-50 rounded-xl">📧<br/>Instant Delivery<br/><span class="text-xs">via Email</span></div>
-        <div class="p-4 bg-gray-50 rounded-xl">🇪🇺<br/>GDPR Compliant<br/><span class="text-xs">EU-based</span></div>
+      <!-- Trust Signals -->
+      <div class="mt-8 grid grid-cols-3 gap-4 text-center text-sm text-dobetr-text-muted">
+        <div class="p-4 bg-white border border-dobetr-blue-pale rounded">
+          🔒<br/><span class="font-semibold text-dobetr-dark">Secure Payment</span><br/><span class="text-xs">via Mollie</span>
+        </div>
+        <div class="p-4 bg-white border border-dobetr-blue-pale rounded">
+          📧<br/><span class="font-semibold text-dobetr-dark">Instant Delivery</span><br/><span class="text-xs">via Email</span>
+        </div>
+        <div class="p-4 bg-white border border-dobetr-blue-pale rounded">
+          🇪🇺<br/><span class="font-semibold text-dobetr-dark">GDPR Compliant</span><br/><span class="text-xs">EU-based</span>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Science Section -->
+  <section class="py-20 px-4 bg-dobetr-dark text-white" style="background-image: radial-gradient(ellipse at top right, rgba(113,190,220,0.1) 0%, transparent 60%);">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-black mb-4">13 Mental Skills. One Clear Picture.</h2>
+      <p class="text-dobetr-blue mb-12">Rooted in the Test of Performance Strategies and the Ottawa Mental Skill Assessment Test.</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-left">
+        {["Process Goals", "Result Goals", "Constructive Evaluation", "Relaxation", "Activation", "Stress Management", "Concentration", "Positive Inner Dialogue", "Control of Negative Thoughts", "Reframing", "Self-Confidence", "Mental Preparation", "Visualisation"].map(skill => (
+          <div class="bg-dobetr-blue/10 border border-dobetr-slate rounded px-4 py-3 text-sm font-medium">✦ {skill}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 px-4 bg-dobetr-bg-light">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl font-black text-dobetr-dark text-center mb-12">FAQ</h2>
+      <div class="space-y-6">
+        {[
+          {
+            q: "How does delivery work?",
+            a: "After payment you receive an email with a unique link to your personal assessment. Complete it at your own pace — the full report is emailed to you once finished."
+          },
+          {
+            q: "Can I buy multiple assessments?",
+            a: "Yes. Use the quantity selector above to purchase for a team or group. Each assessment gets its own unique link."
+          },
+          {
+            q: "How long does the assessment take?",
+            a: "About 20 minutes. We recommend a quiet environment and no interruptions."
+          },
+          {
+            q: "Is my data confidential?",
+            a: "Yes. Individual results are only shared with the person who completed the assessment. Aggregate, anonymized data may be used for norm group research. See our Privacy Policy for details."
+          },
+          {
+            q: "What if I have questions about my results?",
+            a: "Book a free demo session with us — we're happy to walk through your report together."
+          },
+        ].map(item => (
+          <div class="border-b border-dobetr-blue-pale pb-6">
+            <h3 class="font-bold text-dobetr-dark mb-2">{item.q}</h3>
+            <p class="text-dobetr-text-muted text-sm leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
 </Layout>
 
 <script>
@@ -89,7 +153,7 @@ import Layout from '../layouts/Layout.astro';
 
   checkoutBtn?.addEventListener('click', () => {
     const qty = parseInt(qtyInput.value) || 1;
-    // TODO: redirect to Mollie checkout via Scaleway Function
+    // TODO: redirect to Mollie checkout
     alert(`Checkout coming soon! Quantity: ${qty} × €39 = €${qty * 39}`);
   });
 </script>
