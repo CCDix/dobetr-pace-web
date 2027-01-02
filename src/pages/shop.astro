@@ -118,8 +118,28 @@ import Layout from '../layouts/Layout.astro';
 <script>
   const checkoutBtn = document.getElementById('checkout-btn');
 
-  checkoutBtn?.addEventListener('click', () => {
-    // TODO: redirect to Mollie checkout
-    alert('Checkout coming soon!');
+  checkoutBtn?.addEventListener('click', async () => {
+    const name  = prompt('Your name:');
+    const email = prompt('Your email address:');
+
+    if (!email) return;
+
+    checkoutBtn.disabled = true;
+    checkoutBtn.textContent = 'Redirecting...';
+
+    try {
+      const res = await fetch('https://dobetr-checkout.vercel.app/api/create-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email }),
+      });
+
+      const { checkoutUrl } = await res.json();
+      window.location.href = checkoutUrl;
+    } catch (err) {
+      alert('Something went wrong. Please try again.');
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = 'Proceed to Checkout';
+    }
   });
 </script>
